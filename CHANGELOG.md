@@ -2,6 +2,10 @@
 
 All notable changes to crucible-tui. One version covers the whole repo (mdview, jsonedit and the ofm library). Release rule: the `publish` skill's `## Releases` section; local specifics in `AGENTS.md`.
 
+## Unreleased
+
+- mdview, jsonedit: the `--build` / `--version` build id ignores control-plane paths (helper copies, build scripts).
+
 ## 0.1.0 — 2026-11-10
 
 - mdview: a terminal markdown viewer for the documents a working repo produces, with frontmatter shown as a labelled metadata block and fenced code passed through byte-for-byte.
