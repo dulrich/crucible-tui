@@ -221,7 +221,7 @@ checksum = "0ecded084f9b9a718d39668a42657c32253663d1f6afb3fbb9134f0305f73f48"
 
 [[package]]
 name = "jsonedit"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "jsonc-parser",
 ]
@@ -246,7 +246,7 @@ checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
 
 [[package]]
 name = "mdview"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "comrak",
  "ofm",
@@ -287,7 +287,7 @@ dependencies = [
 
 [[package]]
 name = "ofm"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "comrak",
  "regex",
