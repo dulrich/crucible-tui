@@ -5,6 +5,7 @@ All notable changes to crucible-tui. One version covers the whole repo (mdview, 
 ## Unreleased
 
 - mdview, jsonedit: the `--build` / `--version` build id ignores control-plane paths (helper copies, build scripts).
+- Dependencies: serde_json 1.0.154 → 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659); no behaviour change.
 
 ## 0.1.0 — 2026-11-10
 

@@ -196,3 +196,13 @@ major version with nothing else in place.
 **The classification rule, applied.** The 8.2.2 closure (`get-east-asian-width@1.6.0`, `strip-ansi@7.2.0`, `ansi-regex@6.2.2`) was inspected at the bump: zero `process`/TTY/env reads, zero escape emission — the only `\u001B` in any of them is inside a *matching* pattern. All three are data/algorithm packages under the rule.
 
 **Parity.** Class B by construction (a width change moves bytes, never characters). Gate corpus: 280 combos, `diffed=0`. Fleet manifest (22 repos, 723 files, width 100 / unicode / narrow): 9 class-B diffs, 0 class C, 0 overflow or detector regressions, every one attributable to `↔ ✔ ✘ © ⚠ ☑ ✈ ℹ`. Both diffs ran against a directory revision with its own `node_modules` — `scripts/revision.ts` symlinks the invoking checkout's `node_modules` into a git-ref revision, so a git-ref comparison across a dependency bump compares the renderer against itself and reports zero (the plan's audit caught exactly that).
+
+## `serde_json` — the security pin bump (`plans/crucible-serde-json-2026-12.md`, WP-2)
+
+*The live fact is the `crates/mdview/Cargo.toml` exact pin: `serde_json = "=1.0.157"` with `preserve_order`.*
+
+**What moved and why.** `=1.0.154` → `=1.0.157` to clear RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659. The `Cargo.lock` diff is serde_json's `version` and `checksum` lines only; no other package moved, and `THIRD-PARTY-LICENSES.txt` changed one heading (`serde_json@1.0.154` → `@1.0.157`).
+
+**The classification rule, applied.** serde_json is a domain-data dependency: it parses and serializes JSON, reads no environment or TTY state and emits no escape bytes. It stays under the rule; nothing about ownership changed.
+
+**Parity.** `bun run verify` passed. The Rust render-diff (HEAD against the working tree) read `combos=1400 diffed=0 classC=0 overflowRegressions=0 detectorRegressions=0 errorsA=0 errorsB=0`; the three glyph sweeps read `files=14 combos=70 overflow=0 errors=0` and the colour axis `g1=0 g2=0 g3=0`; the security scan reported 0 vulnerabilities for `Cargo.lock` and `bun.lock`.
