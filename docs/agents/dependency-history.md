@@ -206,3 +206,9 @@ major version with nothing else in place.
 **The classification rule, applied.** serde_json is a domain-data dependency: it parses and serializes JSON, reads no environment or TTY state and emits no escape bytes. It stays under the rule; nothing about ownership changed.
 
 **Parity.** `bun run verify` passed. The Rust render-diff (HEAD against the working tree) read `combos=1400 diffed=0 classC=0 overflowRegressions=0 detectorRegressions=0 errorsA=0 errorsB=0`; the three glyph sweeps read `files=14 combos=70 overflow=0 errors=0` and the colour axis `g1=0 g2=0 g3=0`; the security scan reported 0 vulnerabilities for `Cargo.lock` and `bun.lock`.
+
+## `rustix` — the security pin bump (`plans/devops-round-2026-12-12-b.md`, WP-3)
+
+*The live fact is the `crates/mdview/Cargo.toml` exact pin: `rustix = "=1.1.6"` with `std` and `termios`.*
+
+**What moved and why.** `=1.1.5` → `=1.1.6` (2026-12-12) to clear RUSTSEC-2026-0486, which the fleet security scan flagged that day. The `Cargo.lock` diff is rustix's `version` and `checksum` lines only; no other package moved, and `THIRD-PARTY-LICENSES.txt` changed one heading (`rustix@1.1.5` → `@1.1.6`). No other workspace crate pins rustix.
