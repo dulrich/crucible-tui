@@ -29,19 +29,37 @@ fn fixture(name: &str) -> String {
     format!("{}/../../tests/fixtures/{name}", env!("CARGO_MANIFEST_DIR"))
 }
 
+fn stdout_line(dir: &PathBuf, args: &[&str]) -> String {
+    let out = mdview(dir, args);
+    assert_eq!(out.status.code(), Some(0));
+    let text = String::from_utf8_lossy(&out.stdout).into_owned();
+    text.strip_suffix('\n').expect("one line").to_owned()
+}
+
 #[test]
-fn build_and_version_print_the_build_id() {
-    let d = sandbox("build");
+fn build_prints_the_bare_build_id() {
+    let id = stdout_line(&sandbox("build"), &["--build"]);
+    let hex = id.strip_suffix("-dirty").unwrap_or(&id);
+    assert!(hex.len() == 40 && hex.bytes().all(|b| b.is_ascii_hexdigit()) || id == "unknown");
+}
+
+#[test]
+fn version_prints_the_release_and_the_build_id() {
+    let d = sandbox("version");
+    let id = stdout_line(&d, &["--build"]);
+    assert_eq!(
+        stdout_line(&d, &["--version"]),
+        format!("mdview {} ({id})", env!("CARGO_PKG_VERSION"))
+    );
+}
+
+#[test]
+fn help_wins_over_build_and_version() {
+    let d = sandbox("build-help");
     for flag in ["--build", "--version"] {
-        let out = mdview(&d, &[flag]);
-        assert_eq!(out.status.code(), Some(0));
-        let text = String::from_utf8_lossy(&out.stdout).into_owned();
-        let id = text.strip_suffix('\n').expect("one line");
-        let hex = id.strip_suffix("-dirty").unwrap_or(id);
-        assert!(hex.len() == 40 && hex.bytes().all(|b| b.is_ascii_hexdigit()) || id == "unknown");
+        let out = mdview(&d, &[flag, "--help"]);
+        assert!(String::from_utf8_lossy(&out.stdout).starts_with("usage: mdview"));
     }
-    let out = mdview(&d, &["--build", "--help"]);
-    assert!(String::from_utf8_lossy(&out.stdout).starts_with("usage: mdview"));
 }
 
 #[test]

@@ -3,11 +3,17 @@
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    // Fleet `--build` / `--version` contract: `--help` wins and is answered by `run`.
+    // `--build` prints the bare build id, `--version` the release with that id; `--help`
+    // wins over both and is answered by `run`.
     let help = args.iter().any(|a| a == "--help" || a == "-h");
     let flagged = |a: &String| a == "--build" || a == "--version";
     if !help && args.iter().any(flagged) {
-        println!("{}", env!("FLEET_BUILD_ID"));
+        let build_id = env!("FLEET_BUILD_ID");
+        if args.iter().any(|a| a == "--build") {
+            println!("{build_id}");
+        } else {
+            println!("mdview {} ({build_id})", mdview::VERSION);
+        }
         return;
     }
     // With `--help` present, drop the build flags so help is what `run` answers.

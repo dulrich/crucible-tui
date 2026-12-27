@@ -2,6 +2,10 @@
 
 All notable changes to crucible-tui. One version covers the whole repo (mdview, jsonedit and the ofm library). Release rule: the `publish` skill's `## Releases` section; local specifics in `AGENTS.md`.
 
+## 0.1.3 — 2026-12-27
+
+- mdview: `--version` prints the release and the build id, `mdview 0.1.3 (<build id>)`, as jsonedit does; before, it printed only the build id. `--build` still prints the bare build id.
+
 ## 0.1.2 — 2026-12-27
 
 - mdview: rustix 1.1.5 → 1.1.6 (RUSTSEC-2026-0486); no behaviour change.
