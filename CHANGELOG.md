@@ -2,7 +2,7 @@
 
 All notable changes to crucible-tui. One version covers the whole repo (mdview, jsonedit and the ofm library). Release rule: the `publish` skill's `## Releases` section; local specifics in `AGENTS.md`.
 
-## Unreleased
+## 0.1.2 — 2026-12-27
 
 - mdview: rustix 1.1.5 → 1.1.6 (RUSTSEC-2026-0486); no behaviour change.
 
